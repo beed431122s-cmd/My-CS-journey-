@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#101827">
+<title>My CS Journey — Guided Beginner Plan</title>
+<style>
+:root{--bg:#0a1220;--panel:#121e30;--panel2:#19283c;--line:#2b4058;--txt:#eef5ff;--muted:#a7b7ca;--blue:#7dd3fc;--green:#86efac;--gold:#fde68a}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 90% 0,#1b3b54 0,transparent 32%),var(--bg);color:var(--txt);font:15px/1.58 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+main{max-width:980px;margin:auto;padding:20px 15px 60px}.hero,.panel,.day,.phase{background:var(--panel);border:1px solid var(--line);border-radius:17px}.hero{padding:24px;background:linear-gradient(130deg,#18314a,#111b2a)}.eyebrow{color:var(--blue);font-size:11px;font-weight:800;letter-spacing:.13em;text-transform:uppercase}.hero h1{font-size:clamp(30px,7vw,46px);line-height:1.1;margin:8px 0}.muted,small{color:var(--muted)}.hero p{max-width:720px;color:#c3d1e1}.chips{display:flex;flex-wrap:wrap;gap:7px}.chip{border:1px solid #3c5a76;border-radius:30px;padding:5px 10px;font-size:12px;color:#d6efff}
+h2{font-size:21px;margin:0 0 12px}h3{font-size:16px;margin:0 0 7px}.section{margin-top:23px}.panel{padding:16px}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-top:13px}.stat{padding:12px;background:#0d1929;border:1px solid var(--line);border-radius:12px}.stat b{display:block;font-size:24px}.stat span{font-size:11px;color:var(--muted)}
+.progress{height:9px;background:#293b51;border-radius:30px;overflow:hidden;margin-top:10px}.bar{height:100%;width:0;background:linear-gradient(90deg,#38bdf8,#86efac)}
+a{color:var(--blue);text-decoration:none}a:hover{text-decoration:underline}.btn{border:1px solid #3c5873;background:#1a2b40;color:var(--txt);border-radius:10px;padding:9px 12px;cursor:pointer;font:inherit}.btn.primary{background:#075985;border-color:#0e7490}.btnrow{display:flex;flex-wrap:wrap;gap:8px}.callout{padding:12px 14px;border-left:3px solid var(--gold);background:#2b281c66;border-radius:0 10px 10px 0;color:#f8edc5;font-size:13px}
+.steps{display:grid;gap:9px}.step{padding:13px;background:#0e1928;border:1px solid var(--line);border-radius:12px}.stephead{display:flex;gap:10px;align-items:flex-start}.step input{width:19px;height:19px;accent-color:#38bdf8;flex:none;margin-top:3px}.step.done{opacity:.7}.step.done .step-title{text-decoration:line-through}.step-title{font-weight:700}.duration{font-size:11px;color:var(--blue);margin-left:6px}.step p{margin:5px 0;color:#c0cede;font-size:13px}.step ul{margin:6px 0;padding-left:20px;color:#c0cede;font-size:13px}
+.day{padding:15px;margin-top:12px}.daytop{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}.tag{font-size:11px;color:var(--blue);border:1px solid #36536d;border-radius:20px;padding:3px 8px;white-space:nowrap}.day h3{font-size:18px}.day .intro{color:var(--muted);font-size:13px;margin:4px 0 12px}.day .steps{margin-top:10px}
+.prompt{white-space:pre-wrap;background:#07101c;border:1px solid #2a4058;border-radius:10px;padding:12px;color:#d9edff;font:12px/1.55 ui-monospace,monospace;margin-top:7px}.copy{margin-top:7px}
+.phasegrid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}.phase{padding:14px}.phase ul{padding-left:19px;margin:6px 0;color:#c5d3e2;font-size:13px}
+details{background:#101b2a;border:1px solid var(--line);border-radius:11px;padding:12px;margin-top:8px}summary{cursor:pointer;font-weight:700}.notearea{width:100%;min-height:100px;background:#081321;color:var(--txt);border:1px solid var(--line);border-radius:10px;padding:12px;font:inherit}
+footer{text-align:center;color:var(--muted);font-size:12px;margin-top:30px}
+@media(max-width:650px){.phasegrid{grid-template-columns:1fr}.stats{grid-template-columns:repeat(3,1fr)}.hero{padding:19px}.daytop{display:block}.tag{display:inline-block;margin-top:5px}}
+@media print{body{background:white;color:#111}.hero,.panel,.day,.phase,.step{background:white;color:#111;border-color:#bbb}.muted,.step p,.step ul,small{color:#333}.btn,.copy{display:none}a{color:#0645ad}}
+</style></head>
+<body><main>
+<header class="hero">
+ <div class="eyebrow">Your guided beginner plan · Sunday 20 December 2026</div>
+ <h1>My CS Journey<span style="color:#7dd3fc">.</span></h1>
+ <p>This version tells you exactly what to do each day: what to open, what to watch/read, what to type, what to ask ChatGPT, and what counts as completed. You are not expected to know programming already.</p>
+ <div class="chips"><span class="chip">15–20 min/day</span><span class="chip">Laptop + mobile</span><span class="chip">Python first</span><span class="chip">JEE stays #1</span></div>
+</header>
+<div class="stats"><div class="stat"><b id="done">0</b><span>Steps completed</span></div><div class="stat"><b id="all">0</b><span>Total steps</span></div><div class="stat"><b id="pct">0%</b><span>Progress</span></div></div>
+<div class="panel" style="margin-top:10px"><b>Overall progress</b><div class="progress"><div class="bar" id="bar"></div></div><p class="muted" style="font-size:12px;margin-bottom:0">Tick each action only after you actually do it. Your ticks and notes save automatically in this browser on this device. Reopen this same file in the same browser to continue. For extra safety, use Export my progress backup occasionally.</p></div>
+
+<section class="section">
+<h2>Before Sunday: one-time setup (do this only once)</h2>
+<div class="callout">Do not spend more than 20 minutes setting up. If installing software becomes confusing, use Google Colab in your browser. No installation is required.</div>
+<div class="steps" id="setup">
+ <div class="step"><div class="stephead"><input type="checkbox" data-task="setup-device"><div><div class="step-title">1. Use your laptop for coding</div><p>Keep your mobile for watching a short explanation or reading. You will type code on the laptop whenever possible.</p></div></div></div>
+ <div class="step"><div class="stephead"><input type="checkbox" data-task="setup-colab"><div><div class="step-title">2. Open Google Colab</div><p>Go to <a href="https://colab.research.google.com/" target="_blank" rel="noopener">colab.research.google.com</a>, sign in if asked, choose <b>New notebook</b>. This is your beginner coding space.</p></div></div></div>
+ <div class="step"><div class="stephead"><input type="checkbox" data-task="setup-rename"><div><div class="step-title">3. Rename your notebook</div><p>Click the notebook title at the top and name it <b>Python Practice — Week 1</b>. Colab saves notebooks to your Google Drive.</p></div></div></div>
+ <div class="step"><div class="stephead"><input type="checkbox" data-task="setup-course"><div><div class="step-title">4. Bookmark your learning page</div><p>Open <a href="https://www.w3schools.com/python/" target="_blank" rel="noopener">W3Schools Python Tutorial</a>. Use this as your written reference. Do not jump between many courses.</p></div></div></div>
+</div>
+</section>
+
+<section class="section">
+<h2>Your exact first week · 20–26 December</h2>
+<p class="muted">Each day is designed for 15–20 minutes. The video/reading is short; most of your time should be spent typing and testing code.</p>
+
+<article class="day">
+<div class="daytop"><div><h3>Sunday 20 Dec · Day 1 — Meet Python and run your first code</h3><div class="intro">Goal: open a coding space, run code, and understand what output means.</div></div><span class="tag">15–20 min</span></div>
+<div class="steps">
+ <div class="step"><div class="stephead"><input type="checkbox" data-task="d1a"><div><div class="step-title">Step 1 — Watch / understand (3–4 min)</div><p>Open the <a href="https://www.w3schools.com/python/python_intro.asp" target="_blank" rel="noopener">W3Schools: Python Introduction</a>. Read the first section. You do not need to memorise it.</p></div></div></div>
+ <div class="step"><div class="stephead"><input type="checkbox" data-task="d1b"><div><div class="step-title">Step 2 — Open your coding website (2 min)</div><p>Open <a href="https://colab.research.google.com/" target="_blank" rel="noopener">Google Colab</a> → New notebook. Click inside the first code cell.</p></div></div></div>
+ <div class="step"><div class="stephead"><input type="checkbox" data-task="d1c"><div><div class="step-title">Step 3 — Type this yourself (5 min)</div><p>Type the code below. Press the ▶ run button on the left of the cell. Do not just copy-paste.</p><div class="prompt">print("Hello, world!")\nprint("I am starting my CS journey.")\nprint(125 + 275)</div><button class="btn copy" data-copy="print(&quot;Hello, world!&quot;)&#10;print(&quot;I am starting my CS journey.&quot;)&#10;print(125 + 275)">Copy code</button><p>Expected output: two lines of text and then <b>400</b>.</p></div></div></div>
+ <div class="step"><div class="stephead"><input type="checkbox" data-task="d1d"><div><div class="step-title">Step 4 — Change something (3 min)</div><p>Change 125 + 275 to 50 + 25. Change the sentence to something of your own. Run it again. Your output should change.</p></div></div></div>
+ <div class="step"><div class="stephead"><input type="checkbox" data-task="d1e"><div><div class="step-title">Step 5 — Ask ChatGPT (2–3 min)</div><p>Use this prompt in a separate ChatGPT message:</p><div class="prompt">I am a complete beginner learning Python. Explain what print() does in very simple language. Give me 2 tiny examples, then ask me 1 question to check if I understood. Do not move to the next topic yet.</div><button class="btn copy" data-copy="I am a complete beginner learning Python. Explain what print() does in very simple language. Give me 2 tiny examples, then ask me 1 question to check if I understood. Do not move to the next topic yet.">Copy tutor prompt</button></div></div></div>
+ <div class="step"><div class="stephead"><input type="checkbox" data-task="d1f"><div><div class="step-title">Step 6 — Completion check (1 min)</div><p>In your own words, explain: “What does print() do?” If you can explain it and run your changed code, Day 1 is complete.</p></div></div></div>
+</div></article>
+
+<article class="day">
+<div class="daytop"><div><h3>Monday 21 Dec · Day 2 — Text, numbers and simple calculations</h3><div class="intro">Goal: understand that Python can display text and calculate numbers.</div></div><span class="tag">15–20 min</span></div>
+<div class="steps">
+ <div class="step"><div class="stephead"><input type="checkbox" data-task="d2a"><div><div class="step-title">Step 1 — Read (4 min)</div><p>Read <a href="https://www.w3schools.com/python/python_syntax.asp" target="_blank" rel="noopener">W3Schools: Python Syntax</a>, especially print statements and indentation.</p></div></div></div>
+ <div class="step"><div class="stephead"><input type="checkbox" data-task="d2b"><div><div class="step-title">Step 2 — Type and run (7 min)</div><p>In a new Colab cell, type each line and run it:</p><div class="prompt">print("Maths")\nprint(25)\nprint(10 + 5)\nprint(10 * 5)\nprint(10 / 5)</div><button class="btn copy" data-copy="print(&quot;Maths&quot;)&#10;print(25)&#10;print(10 + 5)&#10;print(10 * 5)&#10;print(10 / 5)">Copy code</button></div></div></div>
+ <div class="step"><div class="stephead"><input type="checkbox" data-task="d2c"><div><div class="step-title">Step 3 — Mini challenge (5 min)</div><p>Print your favourite subject, then calculate 144 ÷ 12 and 19 × 7. Try without looking at the example.</p></div></div></div>
+ <div class="step"><div class="stephead"><input type="checkbox" data-task="d2d"><div><div class="step-title">Step 4 — Ask your tutor (2 min)</div><p>Ask: “Explain the difference between text inside quotes and a number without quotes in Python. Give me 3 quick practice questions.”</p></div></div></div>
+</div></article>
+
+<article class="day">
+<div class="daytop"><div><h3>Tuesday 22 Dec · Day 3 — Variables</h3><div class="intro">Goal: store a value under a name and use it later.</div></div><span class="tag">15–20 min</span></div>
+<div class="steps">
+ <div class="step"><div class="stephead"><input type="checkbox" data-task="d3a"><div><div class="step-title">Step 1 — Read (4 min)</div><p>Read <a href="https://www.w3schools.com/python/python_variables.asp" target="_blank" rel="noopener">W3Schools: Python Variables</a>.</p></div></div></div>
+ <div class="step"><div class="stephead"><input type="checkbox" data-task="d3b"><div><div class="step-title">Step 2 — Type and run (7 min)</div><div class="prompt">name = "Student"\nfavourite_subject = "Physics"\nscore = 95\nprint(name)\nprint(favourite_subject)\nprint(score)</div><button class="btn copy" data-copy="name = &quot;Student&quot;&#10;favourite_subject = &quot;Physics&quot;&#10;score = 95&#10;print(name)&#10;print(favourite_subject)&#10;print(score)">Copy code</button></div></div></div>
+ <div class="step"><div class="stephead"><input type="checkbox" data-task="d3c"><div><div class="step-title">Step 3 — Make it yours (5 min)</div><p>Change the values. Add a variable called <code>city</code> and print it. Notice: the name on the left is the variable; the value on the right is stored in it.</p></div></div></div>
+ <div class="step"><div class="stephead"><input type="checkbox" data-task="d3d"><div><div class="step-title">Step 4 — Check understanding (2 min)</div><p>Ask ChatGPT: “Give me 3 beginner questions about Python variables, one at a time. Wait for my answer before showing the next.”</p></div></div></div>
+</div></article>
+
+<article class="day">
+<div class="daytop"><div><h3>Wednesday 23 Dec · Day 4 — Data types</h3><div class="intro">Goal: recognise common kinds of values.</div></div><span class="tag">15–20 min</span></div>
+<div class="steps">
+ <div class="step"><div class="stephead"><input type="checkbox" data-task="d4a"><div><div class="step-title">Step 1 — Read (4 min)</div><p>Read <a href="https://www.w3schools.com/python/python_datatypes.asp" target="_blank" rel="noopener">W3Schools: Python Data Types</a>. Focus only on str, int, float and bool.</p></div></div></div>
+ <div class="step"><div class="stephead"><input type="checkbox" data-task="d4b"><div><div class="step-title">Step 2 — Try this (7 min)</div><div class="prompt">name = "Aarav"\nage = 16\nheight = 1.7\nis_learning = True\nprint(type(name))\nprint(type(age))\nprint(type(height))\nprint(type(is_learning))</div><button class="btn copy" data-copy="name = &quot;Aarav&quot;&#10;age = 16&#10;height = 1.7&#10;is_learning = True&#10;print(type(name))&#10;print(type(age))&#10;print(type(height))&#10;print(type(is_learning))">Copy code</button><p>You can change the example name and age to any made-up values.</p></div></div></div>
+ <div class="step"><div class="stephead"><input type="checkbox" data-task="d4c"><div><div class="step-title">Step 3 — Explain it (5 min)</div><p>Write one example of text, whole number, decimal number and true/false value in your notes.</p></div></div></div>
+</div></article>
+
+<article class="day">
+<div class="daytop"><div><h3>Thursday 24 Dec · Day 5 — User input</h3><div class="intro">Goal: make a program receive information from a person.</div></div><span class="tag">15–20 min</span></div>
+<div class="steps">
+ <div class="step"><div class="stephead"><input type="checkbox" data-task="d5a"><div><div class="step-title">Step 1 — Read (4 min)</div><p>Read <a href="https://www.w3schools.com/python/python_user_input.asp" target="_blank" rel="noopener">W3Schools: Python User Input</a>.</p></div></div></div>
+ <div class="step"><div class="stephead"><input type="checkbox" data-task="d5b"><div><div class="step-title">Step 2 — Type and run (7 min)</div><div class="prompt">name = input("What is your name? ")\nprint("Hello", name)</nsubject = input("Favourite subject? ")\nprint("You like", subject)</div><button class="btn copy" data-copy="name = input(&quot;What is your name? &quot;)&#10;print(&quot;Hello&quot;, name)&#10;subject = input(&quot;Favourite subject? &quot;)&#10;print(&quot;You like&quot;, subject)">Copy code</button></div></div></div>
+ <div class="step"><div class="stephead"><input type="checkbox" data-task="d5c"><div><div class="step-title">Step 3 — Test it (5 min)</div><p>Run it again and enter different answers. Notice the program waits for you to type.</p></div></div></div>
+</div></article>
+
+<article class="day">
+<div class="daytop"><div><h3>Friday 25 Dec · Day 6 — Review, don't rush</h3><div class="intro">Goal: recall the week's ideas without starting a new topic.</div></div><span class="tag">15 min</span></div>
+<div class="steps">
+ <div class="step"><div class="stephead"><input type="checkbox" data-task="d6a"><div><div class="step-title">Step 1 — Try from memory (8 min)</div><p>Write a program that stores a name and favourite subject in variables, then prints a greeting and the subject. Use input() if you can remember it.</p></div></div></div>
+ <div class="step"><div class="stephead"><input type="checkbox" data-task="d6b"><div><div class="step-title">Step 2 — Fix one mistake (3 min)</div><p>If the program fails, read the error slowly. Check spelling, quotes and brackets. Ask ChatGPT to explain the error, not just rewrite everything.</p></div></div></div>
+ <div class="step"><div class="stephead"><input type="checkbox" data-task="d6c"><div><div class="step-title">Step 3 — Self-test (4 min)</div><p>Ask ChatGPT: “Quiz me on print, variables, data types and input in Python. Ask one question at a time. Don't give the answer until I try.”</p></div></div></div>
+</div></article>
+
+<article class="day">
+<div class="daytop"><div><h3>Saturday 26 Dec · Day 7 — Tiny project and weekly review</h3><div class="intro">Goal: combine the basics in one small program.</div></div><span class="tag">15–20 min</span></div>
+<div class="steps">
+ <div class="step"><div class="stephead"><input type="checkbox" data-task="d7a"><div><div class="step-title">Step 1 — Build a mini introduction (10 min)</div><p>Write a program that asks for your name and favourite subject, then prints a friendly introduction. Add one simple calculation of your choice.</p></div></div></div>
+ <div class="step"><div class="stephead"><input type="checkbox" data-task="d7b"><div><div class="step-title">Step 2 — Save your work (2 min)</div><p>Rename the notebook <b>Python Practice — Week 1 Completed</b>. Make sure it is saved in Drive.</p></div></div></div>
+ <div class="step"><div class="stephead"><input type="checkbox" data-task="d7c"><div><div class="step-title">Step 3 — Review (3 min)</div><p>Write down: one thing I understand, one thing I need to practise, and one question for next week.</p></div></div></div>
+</div></article>
+</section>
+
+<section class="section">
+<h2>What happens after Week 1?</h2>
+<div class="callout">Do not jump straight to AI/ML. Follow the order below. The exact daily instructions for Week 1 are above; use the same learning routine for later topics and unlock each phase only when the earlier basics feel comfortable.</div>
+<div class="phasegrid" style="margin-top:10px">
+ <div class="phase"><div class="eyebrow">Weeks 2–4</div><h3>Python essentials</h3><ul><li>if / elif / else</li><li>for and while loops</li><li>functions</li><li>strings and lists</li><li>small programs and debugging</li></ul></div>
+ <div class="phase"><div class="eyebrow">Month 2</div><h3>Stronger programming logic</h3><ul><li>tuples, sets, dictionaries</li><li>break problems into steps</li><li>practice tracing code</li><li>build a marks/quiz program</li></ul></div>
+ <div class="phase"><div class="eyebrow">Month 3</div><h3>Computer foundations</h3><ul><li>bits, bytes and binary</li><li>CPU, RAM, storage</li><li>operating system basics</li><li>internet and networks</li></ul></div>
+ <div class="phase"><div class="eyebrow">Month 4</div><h3>Algorithms & data structures</h3><ul><li>search and sort ideas</li><li>lists, stacks, queues</li><li>recursion introduction</li><li>Big-O intuition</li></ul></div>
+ <div class="phase"><div class="eyebrow">Month 5</div><h3>Data and SQL</h3><ul><li>tables and databases</li><li>SELECT, WHERE, ORDER BY</li><li>CSV and simple charts</li><li>introductory data analysis</li></ul></div>
+ <div class="phase"><div class="eyebrow">Month 6</div><h3>AI/ML awareness</h3><ul><li>AI vs ML vs deep learning</li><li>datasets, features, labels</li><li>training and testing</li><li>accuracy, bias and limitations</li></ul></div>
+</div>
+</section>
+
+<section class="section">
+<h2>One simple rule for using ChatGPT as your tutor</h2>
+<div class="panel"><p>Paste this at the start of a learning session if you get stuck:</p>
+<div class="prompt" id="master">Act as my patient Python tutor. I am a school student preparing for JEE and can spend only 15–20 minutes a day. I am a beginner. Teach me only the topic scheduled for today. Explain in simple words, show one tiny example, then give me one exercise and wait for my answer. Do not dump a full lesson or solve the exercise for me. If I make a mistake, give me a hint first.</div>
+<button class="btn copy" data-copy="Act as my patient Python tutor. I am a school student preparing for JEE and can spend only 15–20 minutes a day. I am a beginner. Teach me only the topic scheduled for today. Explain in simple words, show one tiny example, then give me one exercise and wait for my answer. Do not dump a full lesson or solve the exercise for me. If I make a mistake, give me a hint first.">Copy my tutor prompt</button></div>
+</section>
+
+<section class="section">
+<h2>My notes and questions</h2><div class="panel"><textarea class="notearea" id="notes" placeholder="Example: I understood print() but need to practise variables..."></textarea><p class="muted" style="font-size:12px;margin-bottom:0">Notes save automatically in this browser.</p></div>
+</section>
+<div class="btnrow" style="margin-top:18px"><button class="btn" id="export">Export my progress backup</button><button class="btn" id="reset">Reset all progress</button><button class="btn primary" onclick="window.print()">Print this roadmap</button></div>
+<footer>Steady progress over pressure. JEE comes first. If a week is busy, pause and resume—do not feel behind.</footer>
+</main>
+<script>
+const KEY='cs-journey-guided-v3';
+let data={};
+const checks=[...document.querySelectorAll('input[type=checkbox][data-task]')],notes=document.getElementById('notes');
+const DB_NAME='cs-journey-progress', STORE='progress';
+let dbPromise=null;
+function openProgressDB(){
+  if(!('indexedDB' in window)) return Promise.resolve(null);
+  if(dbPromise) return dbPromise;
+  dbPromise=new Promise(resolve=>{
+    try{
+      const req=indexedDB.open(DB_NAME,1);
+      req.onupgradeneeded=()=>{if(!req.result.objectStoreNames.contains(STORE))req.result.createObjectStore(STORE)};
+      req.onsuccess=()=>resolve(req.result);
+      req.onerror=()=>resolve(null);
+      req.onblocked=()=>resolve(null);
+    }catch(e){resolve(null)}
+  });
+  return dbPromise;
+}
+async function readSaved(){
+  let local={};
+  try{local=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){}
+  const db=await openProgressDB();
+  if(!db) return local;
+  return await new Promise(resolve=>{
+    try{
+      const tx=db.transaction(STORE,'readonly'), req=tx.objectStore(STORE).get(KEY);
+      req.onsuccess=()=>resolve(req.result && Object.keys(req.result).length ? req.result : local);
+      req.onerror=()=>resolve(local);
+    }catch(e){resolve(local)}
+  });
+}
+async function persist(){
+  const snapshot={...data};
+  try{localStorage.setItem(KEY,JSON.stringify(snapshot))}catch(e){}
+  const db=await openProgressDB();
+  if(!db) return;
+  try{
+    await new Promise(resolve=>{
+      const tx=db.transaction(STORE,'readwrite');
+      tx.objectStore(STORE).put(snapshot,KEY);
+      tx.oncomplete=resolve;tx.onerror=resolve;tx.onabort=resolve;
+    });
+  }catch(e){}
+}
+function save(){render();persist()}
+function render(){checks.forEach(c=>{c.checked=!!data[c.dataset.task];const s=c.closest('.step');if(s)s.classList.toggle('done',c.checked)});let n=checks.filter(c=>data[c.dataset.task]).length;document.getElementById('done').textContent=n;document.getElementById('all').textContent=checks.length;let p=Math.round(n/checks.length*100);document.getElementById('pct').textContent=p+'%';document.getElementById('bar').style.width=p+'%'}
+checks.forEach(c=>c.addEventListener('change',()=>{data[c.dataset.task]=c.checked;save()}));
+notes.addEventListener('input',()=>{data.notes=notes.value;persist()});
+document.querySelectorAll('[data-copy]').forEach(b=>b.addEventListener('click',async()=>{let t=b.getAttribute('data-copy');try{await navigator.clipboard.writeText(t);b.textContent='Copied!';setTimeout(()=>b.textContent=b.classList.contains('copy')?'Copy code':'Copy tutor prompt',1300)}catch(e){b.textContent='Select and copy the text above'}}));
+document.getElementById('reset').addEventListener('click',()=>{if(confirm('Clear all ticks and notes on this device?')){data={};notes.value='';save()}});
+document.getElementById('export').addEventListener('click',()=>{let blob=new Blob([JSON.stringify({savedAt:new Date().toISOString(),progress:data},null,2)],{type:'application/json'});let a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='my-cs-journey-backup.json';a.click();URL.revokeObjectURL(a.href)});
+(async()=>{
+  data=await readSaved();
+  notes.value=data.notes||'';
+  render();
+})();
+</script></body></html>
